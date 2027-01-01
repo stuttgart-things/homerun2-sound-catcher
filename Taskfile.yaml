@@ -1,7 +1,7 @@
 ---
 version: 3
 vars:
-  DAGGER_MODULE_VERSION: v0.86.0
+  DAGGER_MODULE_VERSION: v1.1.0
   PYTHON_MODULE: github.com/stuttgart-things/dagger/python@{{ .DAGGER_MODULE_VERSION }}
   DOCKER_MODULE: github.com/stuttgart-things/dagger/docker@{{ .DAGGER_MODULE_VERSION }}
   TRIVY_MODULE: github.com/stuttgart-things/dagger/trivy@{{ .DAGGER_MODULE_VERSION }}
@@ -134,9 +134,9 @@ tasks:
       - dagger call -m {{ .PYTHON_MODULE }} security-scan --src . --progress plain
 
   ci-integration:
-    desc: Build the image and run it against Redis (dagger/main.go)
+    desc: Build the image and run it against Redis (.dagger/homerun2-sound-catcher/main.go)
     cmds:
-      - dagger call -m ./dagger build-and-test-binary --src . export --path /tmp/test-output.log
+      - dagger call -m ./.dagger/homerun2-sound-catcher build-and-test-binary --src . export --path /tmp/test-output.log
 
   ## ──────────────────────────────────────────────
   ## PR: build → push ttl.sh → trivy scan (as in led-catcher)
