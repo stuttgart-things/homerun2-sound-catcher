@@ -8,14 +8,14 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun2-sound-catcher/internal/dagger"
 	"fmt"
 )
 
-type Dagger struct{}
+type Homerun2SoundCatcher struct{}
 
 // Lint runs ruff linter on the Python source code
-func (m *Dagger) Lint(
+func (m *Homerun2SoundCatcher) Lint(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -28,7 +28,7 @@ func (m *Dagger) Lint(
 }
 
 // Test runs pytest on the Python source code
-func (m *Dagger) Test(
+func (m *Homerun2SoundCatcher) Test(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -42,7 +42,7 @@ func (m *Dagger) Test(
 }
 
 // SecurityScan runs bandit Python security scanner
-func (m *Dagger) SecurityScan(
+func (m *Homerun2SoundCatcher) SecurityScan(
 	ctx context.Context,
 	src *dagger.Directory,
 ) (string, error) {
@@ -50,7 +50,7 @@ func (m *Dagger) SecurityScan(
 }
 
 // BuildImage builds a Docker container image from the Dockerfile
-func (m *Dagger) BuildImage(
+func (m *Homerun2SoundCatcher) BuildImage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -63,7 +63,7 @@ func (m *Dagger) BuildImage(
 	// +default="unknown"
 	date string,
 ) *dagger.Container {
-	return dag.Python().BuildImage(ctx, src, dagger.PythonBuildImageOpts{
+	return dag.Python().BuildImage(src, dagger.PythonBuildImageOpts{
 		Version: version,
 		Commit:  commit,
 		Date:    date,
@@ -71,7 +71,7 @@ func (m *Dagger) BuildImage(
 }
 
 // ScanImage scans a container image for vulnerabilities using Trivy
-func (m *Dagger) ScanImage(
+func (m *Homerun2SoundCatcher) ScanImage(
 	ctx context.Context,
 	imageRef string,
 	// +optional
@@ -84,7 +84,7 @@ func (m *Dagger) ScanImage(
 }
 
 // BuildAndTestBinary builds the Docker image and runs integration tests with Redis
-func (m *Dagger) BuildAndTestBinary(
+func (m *Homerun2SoundCatcher) BuildAndTestBinary(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
@@ -96,7 +96,7 @@ func (m *Dagger) BuildAndTestBinary(
 ) (*dagger.File, error) {
 
 	// Build the Docker image via reusable module
-	appImage := dag.Python().BuildImage(ctx, src, dagger.PythonBuildImageOpts{
+	appImage := dag.Python().BuildImage(src, dagger.PythonBuildImageOpts{
 		Version: version,
 		Commit:  commit,
 	})
